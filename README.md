@@ -2,10 +2,11 @@
 
 A local-first, browser-based workspace for **authorized proxy configuration parsing and network observability**.
 
-## Current status — v0.1.0
+## Current status — v0.2.0
 
 - VLESS, VMess and Shadowsocks URI parsing (metadata only; no connection is initiated).
 - UUID masking by default.
+- Static Security Audit for visible URI settings, including `allowInsecure`, TLS/Reality metadata, SNI presence, and extractable identifiers. Findings are warnings, not proof of server safety.
 - Public IPv4 lookup via ipwho.is (explicit user action; the queried IP is sent to that provider).
 - DNS-over-HTTPS lookup via Cloudflare (explicit user action; the domain is sent to that resolver).
 - Offline parsing of user-supplied traceroute/tracert text.
@@ -31,7 +32,7 @@ For GitHub Pages: open **Settings → Pages**, select **Deploy from a branch**, 
 - Browser DNS lookup is a query to a public resolver; it is not a DNS leak test for a running tunnel.
 - Route Evidence parses text supplied by the user; it does not run traceroute.
 - No arbitrary proxy URI is executed and no connection is made to its endpoint.
-- The first release does not perform active tunnel tests, port scans, or remote service fingerprinting.
+- The browser release does not execute proxy protocols, validate remote TLS certificates, perform active tunnel tests, port scans, or remote service fingerprinting. The Security Audit is static and cannot establish server trustworthiness.
 
 ## Privacy
 
