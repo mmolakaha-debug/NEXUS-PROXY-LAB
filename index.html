@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18"><meta name="description" content="NEXUS PROXY LAB — local-first proxy configuration parser and network observability workspace">
+  <title>NEXUS PROXY LAB</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">N</span><span>NEXUS <b>PROXY LAB</b><small>NETWORK INTELLIGENCE WORKSPACE</small></span></a><div class="top-actions"><span class="status"><i></i> تحلیل محلی فعال</span><button id="themeBtn" class="icon-btn" title="تغییر تم" aria-label="تغییر تم">◐</button></div></header>
+<main class="shell">
+<section class="hero"><div><p class="eyebrow">PROXY • NETWORK • SECURITY</p><h1>آزمایشگاه تحلیل شبکه</h1><p class="muted">ساختار کانفیگ‌ها را بررسی کن، داده‌های مشاهده‌شده شبکه را تحلیل کن و گزارش قابل‌مقایسه بساز.</p></div><div class="hero-chip"><span>v0.1.0</span><small>LOCAL-FIRST</small></div></section>
+<nav class="tabs" aria-label="بخش‌ها"><button class="tab active" data-tab="parser">تحلیل کانفیگ</button><button class="tab" data-tab="ip">اطلاعات IP</button><button class="tab" data-tab="dns">بررسی DNS</button><button class="tab" data-tab="route">مسیر شبکه</button><button class="tab" data-tab="reports">گزارش‌ها</button></nav>
+<section id="panel-parser" class="panel active">
+<div class="section-head"><div><h2>Config Inspector</h2><p class="muted">لینک VLESS، VMess یا Shadowsocks را برای تجزیه ساختاری وارد کن.</p></div><span class="pill">بدون اتصال به سرور</span></div>
+<label class="field-label" for="configInput">متن کانفیگ</label><textarea id="configInput" rows="5" dir="ltr" spellcheck="false" placeholder="vless://…   |   vmess://…   |   ss://…"></textarea>
+<div class="toolbar"><button id="parseBtn" class="primary">تحلیل کانفیگ</button><button id="clearConfig" class="secondary">پاک کردن</button><label class="check"><input id="revealSecrets" type="checkbox"> نمایش مقادیر حساس</label></div>
+<div id="parseNotice" class="notice" role="status">پردازش فقط در مرورگر انجام می‌شود. لینک را در سایت‌های عمومی یا چت‌های ناشناس وارد نکن.</div>
+<div id="configResult" class="result-grid empty"><div class="empty-state"><span>⌁</span><b>هنوز داده‌ای تحلیل نشده</b><small>پس از تجزیه، مشخصات قابل استخراج اینجا نمایش داده می‌شود.</small></div></div>
+</section>
+<section id="panel-ip" class="panel">
+<div class="section-head"><div><h2>IP Intelligence</h2><p class="muted">اطلاعات عمومی یک IP که خودت مشاهده کرده‌ای را بررسی کن.</p></div><span class="pill">داده عمومی</span></div>
+<div class="inline-form"><input id="ipInput" dir="ltr" placeholder="مثلاً 1.1.1.1" autocomplete="off"><button id="ipBtn" class="primary">بررسی IP</button></div>
+<p class="hint">برای دریافت اطلاعات، IP واردشده به سرویس ipwho.is ارسال می‌شود. آدرس‌های خصوصی و محلی رد می‌شوند.</p><div id="ipResult" class="result-grid empty"><div class="empty-state"><span>◎</span><b>منتظر IP</b><small>کشور، ASN، سازمان و اطلاعات شبکه پس از بررسی نمایش داده می‌شوند.</small></div></div>
+</section>
+<section id="panel-dns" class="panel">
+<div class="section-head"><div><h2>DNS Lookup</h2><p class="muted">رکوردهای DNS دامنه‌ای را که وارد می‌کنی از طریق DNS-over-HTTPS واکشی کن.</p></div><span class="pill">DoH</span></div>
+<div class="inline-form"><input id="domainInput" dir="ltr" placeholder="example.com" autocomplete="off"><select id="dnsType"><option>A</option><option>AAAA</option><option>MX</option><option>TXT</option><option>NS</option><option>CNAME</option></select><button id="dnsBtn" class="primary">جست‌وجوی DNS</button></div>
+<p class="hint">درخواست DNS به resolver عمومی Cloudflare ارسال می‌شود؛ این بررسی به‌تنهایی نشتی DNS تونل را اثبات نمی‌کند.</p><div id="dnsResult" class="result-grid empty"><div class="empty-state"><span>⌘</span><b>دامنه‌ای بررسی نشده</b></div></div>
+</section>
+<section id="panel-route" class="panel">
+<div class="section-head"><div><h2>Route Evidence</h2><p class="muted">خروجی ابزارهای traceroute / tracert را وارد کن تا hopها و زمان‌ها مرتب شوند.</p></div><span class="pill">تحلیل آفلاین</span></div>
+<textarea id="routeInput" rows="7" dir="ltr" spellcheck="false" placeholder="traceroute to example.net ...&#10;1  192.168.1.1  1.2 ms&#10;2  * * *"></textarea>
+<div class="toolbar"><button id="routeBtn" class="primary">تحلیل مسیر</button><button id="clearRoute" class="secondary">پاک کردن</button></div>
+<div id="routeResult" class="result-grid empty"><div class="empty-state"><span>⇢</span><b>خروجی مسیر وارد نشده</b><small>این ابزار مسیر را از متن موجود استخراج می‌کند و خودش traceroute اجرا نمی‌کند.</small></div></div>
+</section>
+<section id="panel-reports" class="panel">
+<div class="section-head"><div><h2>Analysis Reports</h2><p class="muted">نتایج همین نشست را به‌صورت JSON یا CSV ذخیره کن.</p></div><span class="pill" id="reportCount">۰ مورد</span></div>
+<div id="reportList" class="report-list"><div class="empty-state"><span>▤</span><b>هنوز گزارشی وجود ندارد</b><small>نتایج تحلیل به این بخش اضافه می‌شوند.</small></div></div>
+<div class="toolbar"><button id="exportJson" class="primary">خروجی JSON</button><button id="exportCsv" class="secondary">خروجی CSV</button><button id="clearReports" class="danger">حذف گزارش‌ها</button></div>
+</section>
+<section class="disclaimer"><b>محدوده و حریم خصوصی</b><p>این نسخه کانفیگ‌ها را اجرا نمی‌کند، به سرورهای داخل آن‌ها وصل نمی‌شود و IP خروجی تونل را حدس نمی‌زند. از کانفیگ‌های متعلق به خودت یا دارای مجوز استفاده کن. برای آزمایش فعال، محیط مجازی و مقصدهای مجاز لازم است.</p></section>
+</main>
+<footer> NEXUS PROXY LAB <span>•</span> Built for responsible network analysis</footer>
+<script src="app.js"></script>
+</body></html>
